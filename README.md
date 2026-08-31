@@ -1,5 +1,9 @@
 # The ultimate dataset processing actor - merge, dedup & transform
 
+> **Looking for the other version of this Actor?**
+> This Actor can load datasets from **all runs of an Actor or Task** (optionally within a date range) via the `actorOrTaskId`, `onlyRunsNewerThan` and `onlyRunsOlderThan` input fields. Reading your runs is not possible with limited permission access, so this Actor asks for full permission approval.
+> If you only need to merge, dedup and transform datasets whose IDs you pass in the input, use the [lukaskrivka/dedup-datasets-limited-permissions](https://apify.com/lukaskrivka/dedup-datasets-limited-permissions) Actor instead - it does everything except the Actor/Task run loading and doesn't require the full permission approval.
+
 Refined and optimized dataset processing actor for large scale merging, deduplications and transformation
 
 ## Why to use this actor
