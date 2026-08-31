@@ -5,7 +5,6 @@ const dedupAsLoadingFn = require('./dedup-as-loading');
 const { validateInput } = require('./input');
 const { getRealDatasetId } = require('./utils');
 const { MODES } = require('./consts');
-const { loadActorRunsDatasets } = require('./load-actor-runs');
 
 const { DEDUP_AFTER_LOAD, DEDUP_AS_LOADING } = MODES;
 const { log } = Apify.utils;
@@ -65,9 +64,6 @@ Apify.main(async () => {
 
         appendDatasetIds = false,
 
-        // ID can be a name too
-        actorOrTaskId, onlyRunsNewerThan, onlyRunsOlderThan,
-
         // Just debugging dataset duplications
         debugPlatform = false,
     } = input;
@@ -76,17 +72,8 @@ Apify.main(async () => {
         log.setLevel(log.LEVELS.DEBUG);
     }
 
-    validateInput({ datasetIds, actorOrTaskId, fields, output, mode, outputTo, preDedupTransformFunction, postDedupTransformFunction });
+    validateInput({ datasetIds, fields, output, mode, outputTo, preDedupTransformFunction, postDedupTransformFunction });
     const realOutputDatasetId = await getRealDatasetId(outputDatasetId);
-
-    if (actorOrTaskId) {
-        const loadedDatasetIds = await loadActorRunsDatasets({ actorOrTaskId, onlyRunsNewerThan, onlyRunsOlderThan });
-        log.info(`Loaded ${loadedDatasetIds.length} datasets from actor runs, adding them to the total `
-                + `list of ${datasetIds.length} datasets to load.`);
-        for (const loadedDataset of loadedDatasetIds) {
-            datasetIds.push(loadedDataset);
-        }
-    }
 
     const preDedupTransformFn = eval(preDedupTransformFunction);
     const postDedupTransformFn = eval(postDedupTransformFunction);

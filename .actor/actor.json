@@ -1,6 +1,6 @@
 {
 	"actorSpecification": 1,
-	"name": "dedup-datasets",
+	"name": "dedup-datasets-limited-permissions",
 	"version": "0.0",
 	"buildTag": "latest"
 }

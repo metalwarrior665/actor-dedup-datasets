@@ -1,4 +1,8 @@
-# The ultimate dataset processing actor - merge, dedup & transform
+# Dataset processing actor (limited permissions) - merge, dedup & transform
+
+> **Looking for the other version of this Actor?**
+> This is the **limited permissions** build. It only works with dataset IDs you pass in the input, so it doesn't require the full permission approval when you run it.
+> If you need to merge **all runs of an Actor or Task** (optionally within a date range), use the full [lukaskrivka/dedup-datasets](https://apify.com/lukaskrivka/dedup-datasets) Actor instead - reading your runs is not possible with limited permission access, so that version asks for full permission approval.
 
 Refined and optimized dataset processing actor for large scale merging, deduplications and transformation
 
@@ -44,7 +48,7 @@ But you can also access `datasetId` and `datasetOffset` parameters as each batch
 ```
 
 ## Input
-Detailed INPUT table with description can be found on the [actor's public page](https://apify.com/lukaskrivka/dedup-datasets/input-schema).
+Detailed INPUT table with description can be found on the [actor's public page](https://apify.com/lukaskrivka/dedup-datasets-limited-permissions/input-schema).
 
 ## Changelog
 Check the list of past updates [here](https://github.com/metalwarrior665/actor-dedup-datasets/blob/master/CHANGELOG.md)
