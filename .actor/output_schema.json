@@ -1,0 +1,19 @@
+{
+    "actorOutputSchemaVersion": 1,
+    "title": "Merged and deduplicated data",
+    "description": "Where the processed items end up, based on the `outputTo` input.",
+    "properties": {
+        "dataset": {
+            "type": "string",
+            "title": "Items",
+            "description": "Merged and deduplicated items. This is the output for `outputTo: dataset` when no `outputDatasetId` is provided.",
+            "template": "{{links.apiDefaultDatasetUrl}}/items?clean=true"
+        },
+        "keyValueStore": {
+            "type": "string",
+            "title": "Key-value store records",
+            "description": "The `OUTPUT-*` records holding the merged and deduplicated items. This is the output for `outputTo: key-value-store`.",
+            "template": "{{links.apiDefaultKeyValueStoreUrl}}/keys"
+        }
+    }
+}
