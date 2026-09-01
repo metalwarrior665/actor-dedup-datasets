@@ -1,7 +1,3 @@
-## 2026-08-31 (limited permissions branch)
-*Changes*
-- This branch is the limited permissions variant of the Actor. The `actorOrTaskId`, `onlyRunsNewerThan` and `onlyRunsOlderThan` input fields and the run loading code were removed because listing runs of a user's Actor or Task is not possible with limited permission access. Use the full [lukaskrivka/dedup-datasets](https://apify.com/lukaskrivka/dedup-datasets) Actor if you need that feature.
-
 ## 2024-09-25
 *Features*
 - Add `appendDatasetIds` to input. This is useful for transforming functions if you need to check which dataset each item comes from.
