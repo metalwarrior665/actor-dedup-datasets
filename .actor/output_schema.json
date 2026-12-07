@@ -1,0 +1,19 @@
+{
+    "actorOutputSchemaVersion": 1,
+    "title": "Merge, Dedup & Transform Datasets output",
+    "description": "The Actor merges items from the input datasets (`datasetIds` and/or the default datasets of runs of `actorOrTaskId`), optionally transforms them with `preDedupTransformFunction`, deduplicates them by the combination of `fields`, transforms them again with `postDedupTransformFunction` and writes the result. With `outputTo` = `dataset` (default) items go to the default dataset, or to the dataset given by ID or name in `outputDatasetId` (created if it does not exist), in which case the default dataset stays empty. With `outputTo` = `key-value-store` items are split into JSON records named `OUTPUT...` in the default key-value store. With `output` = `nothing` nothing is written.",
+    "properties": {
+        "results": {
+            "type": "string",
+            "title": "Results",
+            "description": "Merged items, written here when `outputTo` = `dataset` and `outputDatasetId` is empty. Items keep the fields of the source dataset items (only `fieldsToLoad`, if set), or whatever shape the transform functions return. With `output` = `unique-items` (default): the first item for each unique combination of `fields` (all items if `fields` is empty). With `output` = `duplicate-items`: only the repeated items, each with an extra `duplicationKey` field (the joined values of `fields`). With `appendDatasetIds` = true, each item also has `__datasetId__`, the ID of the dataset it came from.",
+            "template": "{{links.apiDefaultDatasetUrl}}/items"
+        },
+        "outputRecords": {
+            "type": "string",
+            "title": "Output records (key-value store)",
+            "description": "Keys of the default key-value store. When `outputTo` = `key-value-store`, the output items (same shape as the dataset results) are saved as JSON arrays of up to `uploadBatchSize` x `parallelPushes` items each, under keys `OUTPUT-<index>` (`dedup-after-load` mode) or `OUTPUT-<datasetId>-<datasetOffset>-<index>` (`dedup-as-loading` mode; the offset part is left out for offset 0). The store also holds internal state records (`PUSHED`, `PERSISTED-OBJECT`, `FIXED-DATE`, `PROCESS-FN-LOADING-STATE`, `STATE`).",
+            "template": "{{links.apiDefaultKeyValueStoreUrl}}/keys"
+        }
+    }
+}
